@@ -1,0 +1,5 @@
+.survey-links{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,19rem),1fr));gap:12px;margin:12px 0}
+.survey-links .card{display:grid;align-content:start;gap:4px;margin:0;color:inherit;text-decoration:none}
+.survey-links small{color:var(--muted)}
+.survey-links a:hover strong,.survey-links a:focus-visible strong{text-decoration:underline}
+.survey-links [aria-current="page"]{border-color:currentColor}
