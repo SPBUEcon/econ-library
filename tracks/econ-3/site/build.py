@@ -235,6 +235,20 @@ def fill_slots(page, track=TRACK):
 
 def main():
     page = PAGE.read_text(encoding="utf-8")
+    cards = []
+    for number, title in enumerate(("Технологии и экономика: анкета для 3 курса",
+                                    "Стартовая анкета: цифровой двойник студента (пилот)"), 1):
+        href = f"../../questionnaires/survey-{number}/"
+        cards.append(f'''    <a class="dashlink" href="{href}">
+      <span class="dl-tag">Анкета {number} · статистика</span>
+      <span class="dl-txt">{html.escape(title)}</span>
+      <span class="dl-arr">→</span>
+    </a>''')
+    page, n = re.subn(r"<!-- surveys -->.*?<!-- /surveys -->",
+                      lambda _: "<!-- surveys -->\n" + "\n".join(cards) + "\n    <!-- /surveys -->",
+                      page, flags=re.S)
+    if n != 1:
+        raise SystemExit("Ожидается один блок <!-- surveys --> … <!-- /surveys -->")
     page, n_dates = fill_slots(page)
     print("slots:", n_dates, "dates")
     ctx = tb.Ctx(TEMPLATES, HERE, theses=html_targets())
